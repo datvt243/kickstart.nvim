@@ -63,6 +63,7 @@ lua/
                                     tabline global (không tách theo split) → xem winbar.lua để hiện tên file theo từng split (terminal)
       winbar.lua                — winbar built-in: hiện tên file ở đầu MỖI split, ẩn ở neo-tree/terminal/qf/help (terminal)
       render-markdown.lua       — render-markdown.nvim: render markdown ngay trong buffer khi edit .md (terminal)
+      image.lua                 — snacks.nvim (chỉ module image): xem ảnh trong buffer + ảnh trong markdown; cần ImageMagick cho ảnh không phải png (terminal)
       colorizer.lua             — nvim-colorizer.lua (catgoose): tô màu theo giá trị màu hex/rgb/hsl/tên/Tailwind (terminal)
     treesitter/                 — syntax parsing, always auto-loaded (no opt-in toggle)
       treesitter.lua            — nvim-treesitter (terminal)
