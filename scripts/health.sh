@@ -95,7 +95,11 @@ echo "[3/3] checkhealth..."
 nvim --headless "+checkhealth" "+w! $(to_native "$TMP/health.txt")" +qa >/dev/null 2>&1
 if [ -s "$TMP/health.txt" ]; then
   # Bỏ dòng legend ("... should be treated as ...") để không đếm nhầm
-  body="$(grep -viE 'should be treated' "$TMP/health.txt")"
+  # Bỏ ERROR biết trước của snacks.image (ui/image.lua), mỗi cái đều có WARNING đi kèm nên không mất thông tin:
+  # headless không có terminal hiện ảnh (kitty graphics) + notifier cố ý tắt ("is not ready"),
+  # và tool tùy chọn chưa cài: gs (PDF), tectonic/pdflatex (LaTeX), mmdc (Mermaid).
+  IGNORE_PAT="ERROR (your terminal does not support the kitty graphics protocol|is not ready|Tool not found: 'gs'|None of the tools found: 'tectonic', 'pdflatex'|Tool not found: 'mmdc')"
+  body="$(grep -viE 'should be treated' "$TMP/health.txt" | grep -vE "$IGNORE_PAT")"
   errs="$(printf '%s\n' "$body" | grep -cE 'ERROR' || true)"
   warns="$(printf '%s\n' "$body" | grep -cE 'WARNING' || true)"
   echo "  → $errs ERROR, $warns WARNING"
