@@ -43,7 +43,9 @@ NOTHING about the substance of verifying:
 
 ## Re-run scope
 By default: AUDIT the note, do NOT re-run build/lint/test/scripts from
-scratch. `EvidenceOnly` means "don't take reasoning in place of real
+scratch. Read the note + the files it cites only — never a whole
+transcript/tool-results file under `~/.claude/projects/`; grep it or read
+with `limit` if you must. `EvidenceOnly` means "don't take reasoning in place of real
 evidence" — it does NOT mean "always reproduce evidence by re-running
 everything". If the output in the note is already verbatim, not cut/
 hidden (step 5 below), the command matches `doctrine/MEMORY.md` (step

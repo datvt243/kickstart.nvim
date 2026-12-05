@@ -10,6 +10,22 @@ disable-model-invocation: true
 ## Steps
 1. **Resolve issue + checkout branch** (before any worker call):
    1. **Resolve the issue**:
+      - Arg holds 2-3 `#<n>` → run the whole of `/todo` once per issue,
+        in order, each on its own branch — never mix issues in one
+        implementer pass.
+      - Arg holds more than 3 `#<n>` → size the work before any of it
+        (one session's cost grows with calls × context):
+        `gh issue view` each, score it — a `size:`/`effort:` label wins
+        (S=1, M=2, L=3, XL=5); else `fix` whose feature has a
+        `doctrine/features/` doc = 1, `fix` without one (analyst
+        backfill) = 2, `feat` = 3. Print the table (issue, type, score).
+        Take issues in the given order while the running total ≤ 4
+        (always at least the first), run the whole of `/todo` once per
+        taken issue, each on its own branch — never mix issues in one
+        implementer pass. Then stop and print one `/todo #<n>` line per
+        issue left, to run after `/clear`.
+        <!-- shortcut: budget 4 + weights are a heuristic from #09 TOP RUNS; retune from /hub-health ctx peak per run -->
+
       - Arg matches `^#?\d+$` (issue mode) → `gh issue view <number>
         --json number,title,url,labels`. Not found / `gh` unavailable or
         unauthenticated → stop, report the real error verbatim, don't

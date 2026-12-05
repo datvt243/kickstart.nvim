@@ -136,8 +136,11 @@ Date in `YYYY-mm-dd` format, slug in kebab-case taken from the task name.
   create`/`gh pr checks`/`gh pr merge` with `SHIP_MERGE_VIA=pr`); plus the
   `git checkout -b fix/<node-slug>` if `BranchBeforeCommit` auto-created a branch, and
   the `git branch -d`/`git push origin --delete` cleanup if `CleanupFixBranch` ran
-- `## Output` — the verbatim commit hash + push result (and merge if
-  any), never paraphrased into a bare "pushed successfully"
+- `## Output` — points to the commit that adds this note (`git log -1 --
+  <note>`). `ship.sh` writes + stages the note BEFORE `git commit`, so it
+  ships inside the node's commit and never leaves an untracked file (which
+  blocks `/release`'s clean-tree check). Push/PR/merge output is printed
+  verbatim at run time (`ReadBackBeforeClaim`), not stored
 - `## Seal gate` — record that the operator's `/ship` call was the
   approval (`AutoCommitNoGate`) — with `--merge`, it covers the merge step
   too

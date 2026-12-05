@@ -19,7 +19,10 @@
   confirmed by operator <date>, see `<analyst note path>`
 - Source: feature request | backfill from code
 - Issues: #<n>[, #<n>...]
-- Anchors: `<path>`, `<path>` (real paths, grep-confirmed)
+- Anchors: `<path>`, `<path>` (real paths, grep-confirmed; only files
+  holding THIS feature's behavior — never shared registries every feature
+  touches: route index, barrel `index.ts`, swagger/openapi config, locale
+  files. They make `/hub-health` flag the doc stale on every unrelated feature)
 - Last verified: <short sha of HEAD when the doc was last confirmed
   against the code> | - (draft). `/hub-health` flags the doc stale when
   an anchor changed after it in a commit that didn't touch this doc

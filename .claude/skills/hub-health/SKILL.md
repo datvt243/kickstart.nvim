@@ -255,7 +255,7 @@ def first_cmd(path):
 groups, dup, loops, big, runs = {}, {}, {}, [], []
 def add(key, path):
     t, n, uses, results = scan(path)
-    g = groups.setdefault(key, {"runs": 0, "calls": 0, "fresh": 0, "cache_write": 0, "cache_read": 0, "out": 0})
+    g = groups.setdefault(key, {"runs": 0, "calls": 0, "fresh": 0, "cache_write": 0, "cache_read": 0, "out": 0, "ctx0": 0})
     g["runs"] += 1; g["calls"] += n
     for k in g:
         if k in t: g[k] += t[k]
@@ -293,12 +293,12 @@ if not groups:
     sys.exit(f"  (no sessions in the last {days} days)")
 
 print(f"BILLED TOKENS (transcripts, last {days} days):")
-print(f"  {'':16}{'runs':>5}{'calls':>7}{'fresh in':>10}{'cache write':>13}{'cache read':>12}{'output':>9}{'in/run':>10}{'write/run':>11}")
+print(f"  {'':16}{'runs':>5}{'calls':>7}{'fresh in':>10}{'cache write':>13}{'cache read':>12}{'output':>9}{'in/run':>10}{'write/run':>11}{'ctx1st/run':>12}")
 for k in ("main session", "verifier", "analyst", "other subagent"):
     g = groups.get(k)
     if g:
         tin = g["fresh"] + g["cache_write"] + g["cache_read"]
-        print(f"  {k:16}{g['runs']:>5}{g['calls']:>7}{g['fresh']:>10}{g['cache_write']:>13}{g['cache_read']:>12}{g['out']:>9}{tin // g['runs']:>10}{g['cache_write'] // g['runs']:>11}")
+        print(f"  {k:16}{g['runs']:>5}{g['calls']:>7}{g['fresh']:>10}{g['cache_write']:>13}{g['cache_read']:>12}{g['out']:>9}{tin // g['runs']:>10}{g['cache_write'] // g['runs']:>11}{g['ctx0'] // g['runs']:>12}")
 print()
 # weight ~ API price ratio (cache read 0.1x, write 1.25x, output 5x) — a ranking, not the plan's quota formula
 w = lambda t: t["fresh"] + 1.25 * t["cache_write"] + 0.1 * t["cache_read"] + 5 * t["out"]
@@ -368,7 +368,9 @@ PY
    - Verifier `re-ran commands` over ~20% → verifiers skip "Re-run
      scope" in `verify_seal.md` (default is audit-only).
    - Verifier `write/run` well above the per-session hub bytes / 4 →
-     the verifier loads files outside its manifest `reads:`.
+     the verifier loads files outside its manifest `reads:`. Subtract
+     `ctx1st/run` first (fixed Claude Code prompt + tools + MCP, paid
+     before any read): `write/run − ctx1st/run` ≈ what the worker loaded.
    - A re-read of a file under `agent-hub/` → a GUARD (`boot` step 2,
      `pick_next`, `verify_seal` step 3) was skipped. Re-reads of images
      or files edited in between are usually legitimate.
