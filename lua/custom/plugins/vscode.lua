@@ -100,8 +100,8 @@ n('gt', 'editor.action.peekTypeDefinition', 'Peek type definition')
 n('gs', 'workbench.action.gotoSymbol', 'Document symbols')
 -- Tìm symbol trong toàn workspace
 n('gS', 'workbench.action.showAllSymbols', 'Workspace symbols')
--- Hiển thị hover docs / type info cho symbol dưới cursor
-n('gk', 'editor.action.showHover', 'Hover docs')
+-- Hiển thị hover docs / type info cho symbol dưới cursor (K như terminal; gk để dành cho mini.move)
+n('K', 'editor.action.showHover', 'Hover docs')
 -- Fuzzy search trong file hiện tại (g-prefix alias)
 n('gf', 'fuzzySearch.activeTextEditor', 'Fuzzy search')
 
@@ -124,8 +124,8 @@ nx('gra', 'editor.action.quickFix', 'Code action')
 -- ### FORMAT & DIAGNOSTICS
 -- Format document (normal) hoặc selection (visual)
 nv('<leader>f', 'editor.action.formatDocument', 'Format document')
--- Mở Problems panel để xem tất cả lỗi/warning trong project
-n('<leader>q', 'workbench.actions.view.problems', 'Mở Problems panel')
+-- Mở Problems panel để xem tất cả lỗi/warning trong project (cùng phím <leader>xd với terminal)
+n('<leader>xd', 'workbench.actions.view.problems', 'Mở Problems panel')
 -- Bật/tắt inlay hints (type annotations inline trong code)
 n('<leader>th', 'editor.action.inlayHints.toggle', 'Toggle Inlay Hints')
 -- Bật/tắt Error Lens (hiển thị lỗi/warning inline trên dòng code)

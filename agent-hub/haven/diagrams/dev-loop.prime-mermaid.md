@@ -72,7 +72,8 @@ flowchart TD
 
 | Node | State | Notes |
 |---|---|---|
-| `bootstrap-agent-hub` | SEALED | see evidence/verifier/2026-09-20/bootstrap-agent-hub-seal.md |
-| `dashboard-reopen-and-quiet` | SEALED | issue #1, see evidence/verifier/2026-09-28/dashboard-reopen-and-quiet-seal.md |
-| `dashboard-exclude-indent-guides` | SEALED | see evidence/verifier/2026-09-28/dashboard-exclude-indent-guides-seal.md |
-| `claudecode-disable-track-selection` | SEALED | issue #4, see evidence/verifier/2026-10-10/claudecode-disable-track-selection-seal.md |
+| `bootstrap-agent-hub` | SEALED | 2026-09-20 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-09-20/bootstrap-agent-hub-seal.md |
+| `dashboard-reopen-and-quiet` | SEALED | 2026-09-28 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-09-28/dashboard-reopen-and-quiet-seal.md |
+| `dashboard-exclude-indent-guides` | SEALED | 2026-09-28 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-09-28/dashboard-exclude-indent-guides-seal.md |
+| `claudecode-disable-track-selection` | SEALED | 2026-10-10 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-10-10/claudecode-disable-track-selection-seal.md |
+| `review-bugfix-keymaps` | SEALED | 2026-12-21 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-12-21/review-bugfix-keymaps-seal.md |
