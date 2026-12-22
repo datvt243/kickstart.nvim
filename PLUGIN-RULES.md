@@ -13,7 +13,7 @@ Mỗi plugin mới phải qua đủ 3 cổng. Fail một cổng → không cài 
 6. **Tool ngoài** (`make`, `cargo`, `node`, ImageMagick, binary build sẵn) phải có trên cả macOS lẫn Windows, nếu không thì phải guard `vim.fn.has 'win32'` hoặc guard theo `vim.fn.executable 'x' == 1`.
 
 ## B. Khi viết file plugin
-1. **Một plugin, một file**, đặt đúng thư mục category trong `lua/custom/plugins/`; nhớ cập nhật cây `## File structure`.
+1. **Một plugin, một file**, đặt đúng thư mục category trong `lua/custom/plugins/`; nhớ cập nhật cây trong `STRUCTURE.md`.
 2. **Guard môi trường ở dòng đầu** (terminal-only / VSCode-only, xem `## Important patterns`). Mặc định là terminal-only, trừ khi plugin thật sự cần chạy trong VSCode.
 3. **Pin version:** plugin có tag semver → `version = vim.version.range 'X.*'` (như blink-cmp, luasnip). Chỉ theo branch (`'main'`) khi repo không có release.
 4. **`vim.pack.add` + một block `local config`** (xem `### Plugin setup config`).
@@ -33,7 +33,7 @@ Mỗi plugin mới phải qua đủ 3 cổng. Fail một cổng → không cài 
 5. **Windows:** chạy được trên máy Windows thì chạy `nvim --headless "+checkhealth" "+w health.txt" +qa`; không có máy thì rà tĩnh theo checklist ở `## Working rules` và ghi chú lại "chưa test end-to-end trên Windows".
 
 ## D. Gỡ plugin
-Xoá file plugin → chạy `:lua vim.pack.del { '<tên-repo>' }` (không chạy thì thư mục plugin vẫn nằm lại trên đĩa) → gỡ keymap và cập nhật `keymaps-*.md` → xoá dòng tương ứng trong `## File structure` → chạy lại `health.sh`.
+Xoá file plugin → chạy `:lua vim.pack.del { '<tên-repo>' }` (không chạy thì thư mục plugin vẫn nằm lại trên đĩa) → gỡ keymap và cập nhật `keymaps-*.md` → xoá dòng tương ứng trong `STRUCTURE.md` → chạy lại `health.sh`.
 
 ## E. `:PackUpdate`
 Trong buffer xác nhận, đọc changelog/commit trước khi `:w`; thấy `BREAKING`/`!:` thì đọc release note trước. Nên update từng đợt nhỏ, không update tất cả cùng lúc ngay trước một ngày làm việc quan trọng. Sau khi update chạy lại cổng C1–C3.
