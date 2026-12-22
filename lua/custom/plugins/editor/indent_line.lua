@@ -9,7 +9,7 @@ vim.pack.add {
 -- ═══ CONFIG — chỉnh giá trị plugin ở đây; setup(config) bên dưới dùng lại ═══
 -- exclude.filetypes ghi đè (không merge cộng dồn) danh sách mặc định của ibl
 -- khi key trùng theo thứ tự index (vim.tbl_deep_extend 'keep'), nên liệt kê
--- đủ default gốc + 'dashboard' tránh mất exclude của mấy filetype khác
+-- đủ default gốc + 'dashboard'/'bigfile' tránh mất exclude của mấy filetype khác
 local config = {
   exclude = {
     filetypes = {
@@ -22,6 +22,7 @@ local config = {
       'TelescopePrompt',
       'TelescopeResults',
       'dashboard',
+      'bigfile',
       '',
     },
   },

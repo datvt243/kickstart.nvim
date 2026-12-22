@@ -43,7 +43,11 @@ end
 -- ═══ CONFIG — chỉnh giá trị plugin ở đây; setup(config) bên dưới dùng lại ═══
 local config = {
   -- Fold theo treesitter (đúng scope code); fallback 'indent' nếu buffer chưa có parser
-  provider_selector = function(_, _, _) return { 'treesitter', 'indent' } end,
+  -- File lớn (snacks bigfile, ui/image.lua) → '' tắt ufo cho buffer đó
+  provider_selector = function(_, filetype, _)
+    if filetype == 'bigfile' then return '' end
+    return { 'treesitter', 'indent' }
+  end,
   fold_virt_text_handler = fold_virt_text,
 }
 
