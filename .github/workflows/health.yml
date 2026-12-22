@@ -7,7 +7,8 @@ on:
       - 'init.lua'
       - 'lua/**'
       - 'nvim-pack-lock.json'
-      - 'scripts/health.sh'
+      - 'scripts/**'
+      - '.githooks/**'
       - '.github/workflows/health.yml'
   workflow_dispatch:
 
@@ -22,7 +23,7 @@ jobs:
     env:
       XDG_CONFIG_HOME: ${{ github.workspace }}
       # Lỗi "thiếu tool ngoài" (rg/fd/tree-sitter CLI/claude/ImageMagick/terminal ảnh...) là do runner, không phải config
-      HEALTH_IGNORE: "Claude CLI not found|tree-sitter-cli not found|None of the tools found|magick|lazygit|Tool not found: 'rg'|'rg' is required|'fd'|rg: not found|infocmp"
+      HEALTH_IGNORE: "Claude CLI not found|tree-sitter-cli not found|None of the tools found: '(kitty|magick|fd)'|`magick` is required|\\{lazygit\\} not installed|Tool not found: 'rg'|'rg' is required|'fd' `v[0-9.]+` is required|rg: not found|command failed: \\{ \"infocmp\""
     defaults:
       run:
         shell: bash
@@ -37,12 +38,9 @@ jobs:
           version: v0.12.2
       # vim.pack cài cả lockfile trong một lần chờ cứng 120s → runner Windows timeout; cài theo đợt nhỏ trước
       - name: Install plugins
-        run: nvim --clean --headless -l nvim/scripts/pack-install.lua
-      # Khởi động lần đầu (treesitter tải parser...); nvim vẫn exit 0 khi init.lua lỗi nên phải tự dò lỗi
+        run: nvim -u NONE --headless -l nvim/scripts/pack-install.lua
+      # Khởi động lần đầu để treesitter tải parser...; lỗi load do health.sh [1/4] bắt, ở đây chỉ in log
       - name: First start
-        run: |
-          out="$(nvim --headless +qa 2>&1)"
-          printf '%s\n' "$out"
-          ! printf '%s\n' "$out" | grep -qE 'Error|E[0-9]+:'
+        run: nvim --headless +qa 2>&1 || true
       - name: Health check
         run: ./nvim/scripts/health.sh
