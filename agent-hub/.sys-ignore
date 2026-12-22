@@ -1,0 +1,4 @@
+# Files /sys must never touch. One path or glob per line, relative to the project root.
+# e.g. .claude/skills/todo/SKILL.md  |  agent-hub/doctrine/standards/*.md
+# Project-owned: /sys reads this file, never edits it.
+agent-hub/doctrine/domains/PROJECT.md

@@ -9,7 +9,8 @@ vim.pack.add { gh 'catgoose/nvim-colorizer.lua' }
 -- ═══ CONFIG — chỉnh giá trị plugin ở đây; setup(config) bên dưới dùng lại ═══
 local config = {
   -- Bật cho mọi filetype; có thể đổi thành { 'css', 'html', 'javascript', ... }
-  filetypes = { '*' },
+  -- '!bigfile': file lớn do snacks bigfile đánh dấu (ui/image.lua) — tô màu cả file sẽ treo
+  filetypes = { '*', '!bigfile' },
 
   user_default_options = {
     -- Tô tên màu CSS (Blue, red, ...)

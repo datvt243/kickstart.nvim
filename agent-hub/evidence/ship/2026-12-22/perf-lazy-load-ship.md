@@ -18,3 +18,14 @@ See the commit that adds this note: `git log -1 -- agent-hub/evidence/ship/2026-
 
 ## Seal gate
 Operator asked "2. fix tối ưu" after "1. ship" and chose "Chạy verifier rồi ship" — approval for commit (AutoCommitNoGate). Push waits for explicit approval.
+
+## Push + merge + cleanup (operator approved "Push + merge vào master")
+```
+git push -u origin fix/perf-lazy-load      →  * [new branch] fix/perf-lazy-load -> fix/perf-lazy-load
+git checkout master && git pull            →  Already up to date.
+git merge --no-ff fix/perf-lazy-load       →  merge commit c519989
+git push                                   →  4cbbd19..c519989  master -> master
+git branch -d fix/perf-lazy-load           →  Deleted branch fix/perf-lazy-load (was 3b95884).
+git push origin --delete fix/perf-lazy-load → - [deleted] fix/perf-lazy-load
+```
+Final branch: `master`. Addendum left uncommitted for the next node's commit.

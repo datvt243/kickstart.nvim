@@ -78,3 +78,4 @@ flowchart TD
 | `claudecode-disable-track-selection` | SEALED | 2026-10-10 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-10-10/claudecode-disable-track-selection-seal.md |
 | `review-bugfix-keymaps` | SEALED | 2026-12-21 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-12-21/review-bugfix-keymaps-seal.md |
 | `perf-lazy-load` | SEALED | 2026-12-22 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-12-22/perf-lazy-load-seal.md |
+| `bigfile-guard-and-lockfile` | SEALED | 2026-12-22 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-12-22/bigfile-guard-and-lockfile-seal.md |
