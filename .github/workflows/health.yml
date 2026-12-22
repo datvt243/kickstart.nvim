@@ -21,6 +21,8 @@ jobs:
     # Checkout vào <workspace>/nvim + XDG_CONFIG_HOME=<workspace> → nvim nhận repo làm config dir (cả Windows)
     env:
       XDG_CONFIG_HOME: ${{ github.workspace }}
+      # Lỗi "thiếu tool ngoài" (rg/fd/tree-sitter CLI/claude/ImageMagick/terminal ảnh...) là do runner, không phải config
+      HEALTH_IGNORE: "Claude CLI not found|tree-sitter-cli not found|None of the tools found|magick|lazygit|Tool not found: 'rg'|'rg' is required|'fd'|rg: not found|infocmp"
     defaults:
       run:
         shell: bash
@@ -33,8 +35,16 @@ jobs:
           neovim: true
           # Khớp bản Neovim đang dùng trên máy dev (vim.pack cần 0.12+)
           version: v0.12.2
-      # Lần chạy đầu vim.pack cài plugin theo lockfile; tách riêng để log cài đặt không lẫn vào bước [1/4]
+      # vim.pack cài toàn bộ lockfile trong giới hạn cứng 120s; Defender quét từng file git clone làm Windows vượt mức đó
+      - name: Disable Defender realtime scan
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Set-MpPreference -DisableRealtimeMonitoring $true
+      # Lần chạy đầu vim.pack cài plugin theo lockfile; nvim vẫn exit 0 khi cài lỗi nên phải tự dò "Error"
       - name: Install plugins
-        run: nvim --headless +qa
+        run: |
+          out="$(nvim --headless +qa 2>&1)"
+          printf '%s\n' "$out" | grep -v 'Installing plugins (' || true
+          ! printf '%s\n' "$out" | grep -qE 'Error|E[0-9]+:'
       - name: Health check
         run: ./nvim/scripts/health.sh
