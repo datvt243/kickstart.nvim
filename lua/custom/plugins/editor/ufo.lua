@@ -47,8 +47,20 @@ local config = {
   fold_virt_text_handler = fold_virt_text,
 }
 
-local ufo = require 'ufo'
-ufo.setup(config)
+-- setup (~5ms) dời tới file đầu tiên được mở: BufReadPre chạy trước BufWinEnter nên ufo vẫn attach buffer đó
+local setup = once(function() require('ufo').setup(config) end)
+
+vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, { once = true, callback = setup })
+
+-- Proxy: ufo.x chỉ require ufo khi keymap được bấm (setup trước nếu chưa mở file nào)
+local ufo = setmetatable({}, {
+  __index = function(_, name)
+    return function(...)
+      setup()
+      return require('ufo')[name](...)
+    end
+  end,
+})
 
 -- ### UFO KEYMAPS
 

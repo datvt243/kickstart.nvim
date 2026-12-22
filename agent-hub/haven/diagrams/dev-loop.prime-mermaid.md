@@ -77,3 +77,4 @@ flowchart TD
 | `dashboard-exclude-indent-guides` | SEALED | 2026-09-28 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-09-28/dashboard-exclude-indent-guides-seal.md |
 | `claudecode-disable-track-selection` | SEALED | 2026-10-10 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-10-10/claudecode-disable-track-selection-seal.md |
 | `review-bugfix-keymaps` | SEALED | 2026-12-21 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-12-21/review-bugfix-keymaps-seal.md |
+| `perf-lazy-load` | SEALED | 2026-12-22 — archived, see dev-loop-archive.md. Evidence: evidence/verifier/2026-12-22/perf-lazy-load-seal.md |

@@ -245,4 +245,5 @@ local config = {
   logging_level = vim.log.levels.INFO,
 }
 
-require('smear_cursor').setup(config)
+-- Dời setup ra sau khởi động (vim.schedule): không cần cho khung hình đầu tiên
+vim.schedule(function() require('smear_cursor').setup(config) end)

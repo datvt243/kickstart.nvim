@@ -22,3 +22,4 @@
 | `dashboard-exclude-indent-guides` | SEALED | see evidence/verifier/2026-09-28/dashboard-exclude-indent-guides-seal.md |
 | `claudecode-disable-track-selection` | SEALED | issue #4, see evidence/verifier/2026-10-10/claudecode-disable-track-selection-seal.md |
 | `review-bugfix-keymaps` | SEALED | see evidence/implementer/2026-12-21/review-bugfix-keymaps-plan.md |
+| `perf-lazy-load` | SEALED | see evidence/implementer/2026-12-22/perf-lazy-load-plan.md |

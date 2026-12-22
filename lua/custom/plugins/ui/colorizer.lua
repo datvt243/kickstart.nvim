@@ -44,4 +44,8 @@ local config = {
   },
 }
 
-require('colorizer').setup(config)
+-- setup (~6ms) dời tới file đầu tiên được mở: BufReadPre chạy trước FileType nên autocmd của colorizer vẫn bắt được buffer đó
+vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
+  once = true,
+  callback = function() require('colorizer').setup(config) end,
+})

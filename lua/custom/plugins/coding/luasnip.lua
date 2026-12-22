@@ -6,7 +6,7 @@ vim.pack.add { {
   src = gh 'L3MON4D3/LuaSnip',
   version = vim.version.range '2.*',
 } }
-require('luasnip').setup {}
+-- Không gọi setup(): LuaSnip chạy với config mặc định, blink.cmp (preset luasnip) tự require khi cần snippet
 
 -- Bỏ comment để dùng friendly-snippets (snippet có sẵn cho nhiều ngôn ngữ):
 -- vim.pack.add { gh 'rafamadriz/friendly-snippets' }

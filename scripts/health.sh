@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # health.sh — kiểm tra nhanh Neovim config bằng headless (không cần mở Neovim).
-# 3 bước: [1] load config bắt lỗi startup  [2] parse toàn bộ .lua  [3] :checkhealth lọc ERROR.
+# 4 bước: [1] load config bắt lỗi startup  [2] parse toàn bộ .lua  [3] :checkhealth lọc ERROR  [4] đo startup (không fail).
 #
 # Dùng:   ./scripts/health.sh
 # Exit:   0 nếu sạch; khác 0 nếu có ERROR / parse fail (dùng được trong pre-commit / CI).
@@ -32,8 +32,8 @@ to_native() {
 
 ERR_PAT='E[0-9]+:|Error detected|Error executing|stack traceback'
 
-# ── [1/3] Load config headless, bắt lỗi startup ──────────────────────────────
-echo "[1/3] load config..."
+# ── [1/4] Load config headless, bắt lỗi startup ──────────────────────────────
+echo "[1/4] load config..."
 load_out="$(nvim --headless "+qa" 2>&1)"
 if printf '%s\n' "$load_out" | grep -qE "$ERR_PAT"; then
   echo "  ✗ FAIL — lỗi khi load config:"
@@ -43,8 +43,8 @@ else
   echo "  ✓ OK"
 fi
 
-# ── [2/3] Parse toàn bộ .lua (luac -p: chỉ compile, không chạy) ───────────────
-echo "[2/3] parse .lua..."
+# ── [2/4] Parse toàn bộ .lua (luac -p: chỉ compile, không chạy) ───────────────
+echo "[2/4] parse .lua..."
 if command -v luac >/dev/null 2>&1; then
   n=0
   bad=0
@@ -90,8 +90,8 @@ LUA
   fi
 fi
 
-# ── [3/3] checkhealth ────────────────────────────────────────────────────────
-echo "[3/3] checkhealth..."
+# ── [3/4] checkhealth ────────────────────────────────────────────────────────
+echo "[3/4] checkhealth..."
 nvim --headless "+checkhealth" "+w! $(to_native "$TMP/health.txt")" +qa >/dev/null 2>&1
 if [ -s "$TMP/health.txt" ]; then
   # Bỏ dòng legend ("... should be treated as ...") để không đếm nhầm
@@ -110,6 +110,21 @@ if [ -s "$TMP/health.txt" ]; then
 else
   echo "  ✗ FAIL — checkhealth không tạo được output"
   fail=1
+fi
+
+# ── [4/4] startup time ───────────────────────────────────────────────────────
+# Chỉ để theo dõi (không làm fail): trung vị 5 lần, headless nên chưa tính thời gian vẽ UI/Dashboard
+echo "[4/4] startup time..."
+times="$(for i in 1 2 3 4 5; do
+  rm -f "$TMP/st.log"
+  nvim --headless --startuptime "$(to_native "$TMP/st.log")" +qa >/dev/null 2>&1 </dev/null
+  grep 'NVIM STARTED' "$TMP/st.log" 2>/dev/null | awk '{print $1}'
+done | sort -n)"
+if [ -z "$times" ]; then
+  echo "  ⚠ không đo được — --startuptime không ghi ra log"
+else
+  # Trung vị theo số lần đo thực có (có thể < 5 nếu vài lần không ghi được log)
+  printf '%s\n' "$times" | awk '{v[NR]=$1} END {printf "  → %.0f ms (trung vị %d lần, headless)\n", v[int((NR+1)/2)], NR}'
 fi
 
 echo

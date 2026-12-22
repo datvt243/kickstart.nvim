@@ -27,11 +27,22 @@ local config = {
   },
 }
 
-require('diffview').setup(config)
+-- setup (~5ms) dời tới lần dùng đầu: keymap bên dưới, hoặc lần đầu vào cmdline (gõ :Diffview... trực tiếp)
+local setup = once(function() require('diffview').setup(config) end)
+
+vim.api.nvim_create_autocmd('CmdlineEnter', { once = true, callback = setup })
+
+-- Chạy lệnh Diffview sau khi chắc chắn đã setup (mapping <cmd> không bắn CmdlineEnter)
+local function diffview(cmd)
+  return function()
+    setup()
+    vim.cmd(cmd)
+  end
+end
 
 -- ### DIFFVIEW KEYMAPS
 -- Mở panel diffview: liệt kê tất cả file đã đổi (working tree), chọn file để xem diff
-vim.keymap.set('n', '<leader>gv', '<cmd>DiffviewOpen<CR>', { 
+vim.keymap.set('n', '<leader>gv', diffview 'DiffviewOpen', { 
   desc = 'Git diff[V]iew: mở panel file đã đổi' 
 })
 
@@ -39,11 +50,11 @@ vim.keymap.set('n', '<leader>gv', '<cmd>DiffviewOpen<CR>', {
 -- vim.keymap.set('n', '<leader>gV', '<cmd>DiffviewClose<CR>', { desc = '[G]it diff[V]iew: đóng panel' })
 
 -- Xem lịch sử thay đổi (log + diff) của file hiện tại — giống Timeline của VSCode
-vim.keymap.set('n', '<leader>gl', '<cmd>DiffviewFileHistory %<CR>', { 
+vim.keymap.set('n', '<leader>gl', diffview 'DiffviewFileHistory %', { 
   desc = 'Git [L]og: lịch sử file hiện tại' 
 })
 
 -- Xem lịch sử thay đổi (log + diff) toàn bộ repo
-vim.keymap.set('n', '<leader>gL', '<cmd>DiffviewFileHistory<CR>', { 
+vim.keymap.set('n', '<leader>gL', diffview 'DiffviewFileHistory', { 
   desc = 'Git [L]og: lịch sử toàn repo' 
 })
