@@ -245,3 +245,4 @@ Chạy headless (không cần mở Neovim), 4 bước: [1] load config bắt l�
 
 - **Pre-commit hook** (`.githooks/pre-commit`): tự chạy `health.sh` khi commit có đụng `init.lua`/`lua/`/`nvim-pack-lock.json`/`scripts/health.sh`; fail → commit bị chặn. Bật một lần cho mỗi clone (Mac và Windows): `git config core.hooksPath .githooks`.
 - **CI** (`.github/workflows/health.yml`): chạy `health.sh` trên `ubuntu-latest` + `windows-latest` (Neovim v0.12.2) mỗi lần push đụng config — đây là chỗ kiểm trục Windows thay cho máy thật. Nâng Neovim trên máy dev thì sửa `version:` trong workflow theo.
+- **Máy mới (nhất là Windows):** chạy `nvim --clean --headless -l scripts/pack-install.lua` trước lần mở nvim đầu tiên. `vim.pack` cài cả lockfile trong một lần chờ cứng 120s, git clone chậm trên Windows sẽ timeout và để lại plugin cài dở; script cài theo đợt 8 plugin.

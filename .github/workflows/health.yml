@@ -35,16 +35,14 @@ jobs:
           neovim: true
           # Khớp bản Neovim đang dùng trên máy dev (vim.pack cần 0.12+)
           version: v0.12.2
-      # vim.pack cài toàn bộ lockfile trong giới hạn cứng 120s; Defender quét từng file git clone làm Windows vượt mức đó
-      - name: Disable Defender realtime scan
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: Set-MpPreference -DisableRealtimeMonitoring $true
-      # Lần chạy đầu vim.pack cài plugin theo lockfile; nvim vẫn exit 0 khi cài lỗi nên phải tự dò "Error"
+      # vim.pack cài cả lockfile trong một lần chờ cứng 120s → runner Windows timeout; cài theo đợt nhỏ trước
       - name: Install plugins
+        run: nvim --clean --headless -l nvim/scripts/pack-install.lua
+      # Khởi động lần đầu (treesitter tải parser...); nvim vẫn exit 0 khi init.lua lỗi nên phải tự dò lỗi
+      - name: First start
         run: |
           out="$(nvim --headless +qa 2>&1)"
-          printf '%s\n' "$out" | grep -v 'Installing plugins (' || true
+          printf '%s\n' "$out"
           ! printf '%s\n' "$out" | grep -qE 'Error|E[0-9]+:'
       - name: Health check
         run: ./nvim/scripts/health.sh

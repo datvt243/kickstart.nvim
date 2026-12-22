@@ -99,7 +99,7 @@ if [ -s "$TMP/health.txt" ]; then
   # headless không có terminal hiện ảnh (kitty graphics) + notifier cố ý tắt ("is not ready"),
   # và tool tùy chọn chưa cài: gs (PDF), tectonic/pdflatex (LaTeX), mmdc (Mermaid).
   # HEALTH_IGNORE (regex, tùy chọn): thêm mẫu bỏ qua — CI dùng để bỏ lỗi thiếu tool ngoài mà runner không cài
-  IGNORE_PAT="ERROR (your terminal does not support the kitty graphics protocol|is not ready|Tool not found: 'gs'|None of the tools found: 'tectonic', 'pdflatex'|Tool not found: 'mmdc'${HEALTH_IGNORE:+|$HEALTH_IGNORE})"
+  IGNORE_PAT="ERROR (your terminal does not support the kitty graphics protocol|is not ready|Tool not found: 'gs'|None of the tools found: 'tectonic', 'pdflatex'|Tool not found: 'mmdc')${HEALTH_IGNORE:+|ERROR .*($HEALTH_IGNORE)}"
   body="$(grep -viE 'should be treated' "$TMP/health.txt" | grep -vE "$IGNORE_PAT")"
   errs="$(printf '%s\n' "$body" | grep -cE 'ERROR' || true)"
   warns="$(printf '%s\n' "$body" | grep -cE 'WARNING' || true)"
