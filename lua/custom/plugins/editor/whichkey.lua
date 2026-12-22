@@ -61,7 +61,8 @@ local config = {
   },
 }
 
-require('which-key').setup(config)
+-- Dời setup ra sau khởi động (vim.schedule): không cần cho khung hình đầu tiên
+vim.schedule(function() require('which-key').setup(config) end)
 -- LƯU Ý: đây là nơi DUY NHẤT gọi require('which-key').setup() — gọi setup() lần thứ 2
 -- ở file khác sẽ đè mất spec (group labels) của lần gọi đầu, gây lỗi which-key hiện
 -- "N keymaps" thay vì tên group đã đặt.

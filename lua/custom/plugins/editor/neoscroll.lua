@@ -14,4 +14,5 @@ local config = {
   easing = 'linear',
 }
 
-require('neoscroll').setup(config)
+-- Dời setup ra sau khởi động (vim.schedule): không cần cho khung hình đầu tiên
+vim.schedule(function() require('neoscroll').setup(config) end)

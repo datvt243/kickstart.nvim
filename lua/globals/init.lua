@@ -9,3 +9,16 @@
 
 -- gh 'user/repo' → 'https://github.com/user/repo' (rút gọn URL cho vim.pack.add)
 function _G.gh(repo) return 'https://github.com/' .. repo end
+
+-- once(fn) → hàm chạy fn đúng 1 lần (dùng cho lazy-load setup). fn lỗi thì lần gọi sau chạy lại;
+-- gọi lồng trong lúc fn đang chạy (vd setup require lại chính module đang hook) thì bỏ qua
+function _G.once(fn)
+  local state -- nil = chưa chạy, 'running', 'done'
+  return function(...)
+    if state then return end
+    state = 'running'
+    local ok, err = pcall(fn, ...)
+    state = ok and 'done' or nil
+    if not ok then error(err, 0) end
+  end
+end

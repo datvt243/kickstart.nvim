@@ -162,7 +162,7 @@ local servers = {
         diagnostics = {
           -- Global method dùng chung khai báo ở lua/globals/init.lua — báo cho lua_ls
           -- biết để không cảnh báo "undefined global". Thêm global mới thì bổ sung vào đây.
-          globals = { 'gh' },
+          globals = { 'gh', 'once' },
         },
       },
     },

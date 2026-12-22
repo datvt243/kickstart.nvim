@@ -18,3 +18,14 @@ See the commit that adds this note: `git log -1 -- agent-hub/evidence/ship/2026-
 
 ## Seal gate
 Operator typed `/ship` ("1. ship") and chose "Chạy verifier rồi ship" — approval for commit (AutoCommitNoGate). Push waits for a separate explicit approval.
+
+## Push + merge + cleanup (operator approved "Push + merge vào master", 2026-12-22)
+```
+git push -u origin fix/review-bugfix-keymaps   →  * [new branch] fix/review-bugfix-keymaps -> fix/review-bugfix-keymaps
+git checkout master && git pull                →  Already up to date.
+git merge --no-ff fix/review-bugfix-keymaps    →  merge commit 4cbbd19
+git push                                       →  1a7bb00..4cbbd19  master -> master
+git branch -d fix/review-bugfix-keymaps        →  Deleted branch fix/review-bugfix-keymaps (was 6682add).
+git push origin --delete fix/review-bugfix-keymaps → - [deleted] fix/review-bugfix-keymaps
+```
+Final branch: `master`. This addendum is committed with the next node (not pushed separately).

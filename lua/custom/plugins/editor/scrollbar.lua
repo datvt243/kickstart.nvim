@@ -10,7 +10,8 @@ vim.pack.add { gh 'petertriho/nvim-scrollbar' }
 -- gitsigns.nvim chỉ được load ở Section 10 (sau custom.plugins) nên lúc này
 -- chưa có -> luôn báo "gitsigns.nvim module not available". Gắn handler thủ công
 -- bên dưới, sau khi gitsigns chắc chắn đã load.
-require('scrollbar').setup {}
+-- Dời setup ra sau khởi động (vim.schedule): không cần cho khung hình đầu tiên
+vim.schedule(function() require('scrollbar').setup {} end)
 
 -- gitsigns.nvim được load ở Section 10 (sau custom.plugins), nên đợi tick tiếp theo
 -- của event loop để chắc chắn plugin đã có trên runtimepath trước khi gắn handler.

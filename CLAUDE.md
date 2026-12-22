@@ -144,6 +144,14 @@ vim.pack.add { gh 'user/repo' }
 -- Reload config:     :ReloadConfig (no need to quit/reopen Neovim)
 ```
 
+### Lazy-load (giảm startup)
+`vim.pack` không tự lazy-load — plugin không cần cho khung hình đầu tiên thì dời `setup()` ra sau, theo mẫu đã dùng:
+- **Theo sự kiện**: `nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, { once = true, callback = setup })` (ufo, colorizer), `InsertEnter` (luasnip), `CmdlineEnter` + keymap (diffview).
+- **Theo keymap**: proxy `setmetatable({}, { __index = ... })` gọi `load()` rồi mới `require` (telescope `builtin`, ufo); file khác cần telescope thì gọi `require('custom.plugins.telescope').load()` trước.
+- **Không cần ngay nhưng phải có**: `vim.schedule(function() require('x').setup(config) end)` (which-key, smear-cursor, neoscroll, todo-comments, scrollbar).
+- **Plugin mà `plugin/` tự `require` nặng** (codesnap nạp lib native): `vim.pack.add(spec, { load = function() end })` rồi `packadd` khi dùng.
+- Đo trước/sau bằng `./scripts/health.sh` (bước [4/4]). Không lazy-load: mason (thêm bin vào PATH trước khi LSP spawn), blink.cmp (capabilities cho LSP), noice (bắt message lúc startup), lualine/colorscheme (khung hình đầu).
+
 ### Plugin setup config (convention)
 Every plugin file exposes its `setup()` options as a single `local config = {...}` block near the top (right after `vim.pack.add`), marked with a banner comment, then calls `setup(config)`. Keep this pattern when adding/editing a plugin so all tunable values live in one place at the top of each file.
 ```lua
@@ -232,4 +240,4 @@ formatters_by_ft = {
 ```bash
 ./scripts/health.sh
 ```
-Chạy headless (không cần mở Neovim), 3 bước: [1] load config bắt lỗi startup → [2] `luac -p` parse toàn bộ `.lua` → [3] `:checkhealth` đếm ERROR/WARNING. Exit code 0 nếu sạch, khác 0 nếu có ERROR/parse fail → dùng được trong pre-commit / CI. Nên chạy sau khi sửa config hoặc thêm/sửa plugin.
+Chạy headless (không cần mở Neovim), 4 bước: [1] load config bắt lỗi startup → [2] `luac -p` parse toàn bộ `.lua` → [3] `:checkhealth` đếm ERROR/WARNING → [4] đo startup (trung vị 5 lần, chỉ để theo dõi, không fail). Exit code 0 nếu sạch, khác 0 nếu có ERROR/parse fail → dùng được trong pre-commit / CI. Nên chạy sau khi sửa config hoặc thêm/sửa plugin.

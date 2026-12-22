@@ -38,14 +38,47 @@ local config = {
   },
 }
 
-require('telescope').setup(config)
-pcall(require('telescope').load_extension, 'fzf')
-pcall(require('telescope').load_extension, 'ui-select')
-pcall(require('telescope').load_extension, 'projects')
+-- setup + extension (~15ms) dời tới lần đầu dùng telescope
+local load = once(function()
+  require('telescope').setup(config)
+  pcall(require('telescope').load_extension, 'fzf')
+  pcall(require('telescope').load_extension, 'ui-select')
+  pcall(require('telescope').load_extension, 'projects')
+end)
+
+-- Hook ở tầng module: mọi lối vào (keymap, :Telescope, action chuỗi của dashboard, project.nvim...) đều
+-- require 1 trong 3 module này → nạp file thật, đặt vào package.loaded (tránh lỗi loop khi setup require lại) rồi setup
+for _, mod in ipairs { 'telescope', 'telescope.builtin', 'telescope.command' } do
+  package.preload[mod] = function()
+    package.preload[mod] = nil
+    local m = loadfile(vim.loader.find(mod)[1].modpath)(mod)
+    package.loaded[mod] = m
+    load()
+    return m
+  end
+end
+
+-- vim.ui.select (code action, <leader>qF...) vẫn dùng Telescope: lần gọi đầu nạp Telescope, ui-select
+-- thay vim.ui.select bằng bản của nó; nạp extension lỗi thì trả về bản gốc để không đệ quy
+local native_select = vim.ui.select
+local function lazy_select(...)
+  load()
+  if vim.ui.select == lazy_select then vim.ui.select = native_select end
+  return vim.ui.select(...)
+end
+vim.ui.select = lazy_select
 
 -- ### TELESCOPE KEYMAPS
 -- Trong cửa sổ Telescope: <C-/> (insert) hoặc ? (normal) để xem toàn bộ keymaps
-local builtin = require 'telescope.builtin'
+-- Proxy: builtin.x chỉ require telescope.builtin khi keymap được bấm (load() để :ReloadConfig áp lại config)
+local builtin = setmetatable({}, {
+  __index = function(_, name)
+    return function(...)
+      load()
+      return require('telescope.builtin')[name](...)
+    end
+  end,
+})
 
 -- ## [S]EARCH
 -- Tìm file theo tên trong project (tôn trọng .gitignore)
