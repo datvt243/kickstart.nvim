@@ -1,0 +1,46 @@
+# Chạy scripts/health.sh trên Linux + Windows mỗi lần push đụng tới config,
+# để bắt lỗi trục Windows (máy dev là macOS) mà không cần máy Windows thật.
+name: Health check
+on:
+  push:
+    paths:
+      - 'init.lua'
+      - 'lua/**'
+      - 'nvim-pack-lock.json'
+      - 'scripts/**'
+      - '.githooks/**'
+      - '.github/workflows/health.yml'
+  workflow_dispatch:
+
+jobs:
+  health:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    # Checkout vào <workspace>/nvim + XDG_CONFIG_HOME=<workspace> → nvim nhận repo làm config dir (cả Windows)
+    env:
+      XDG_CONFIG_HOME: ${{ github.workspace }}
+      # Lỗi "thiếu tool ngoài" (rg/fd/tree-sitter CLI/claude/ImageMagick/terminal ảnh...) là do runner, không phải config
+      HEALTH_IGNORE: "Claude CLI not found|tree-sitter-cli not found|None of the tools found: '(kitty|magick|fd)'|`magick` is required|\\{lazygit\\} not installed|Tool not found: 'rg'|'rg' is required|'fd' `v[0-9.]+` is required|'rg', 'fd' or 'find' is required|rg: not found|command failed: \\{ \"infocmp\""
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: nvim
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          # Khớp bản Neovim đang dùng trên máy dev (vim.pack cần 0.12+)
+          version: v0.12.2
+      # vim.pack cài cả lockfile trong một lần chờ cứng 120s → runner Windows timeout; cài theo đợt nhỏ trước
+      - name: Install plugins
+        run: nvim -u NONE --headless -l nvim/scripts/pack-install.lua
+      # Khởi động lần đầu để treesitter tải parser...; lỗi load do health.sh [1/4] bắt, ở đây chỉ in log
+      - name: First start
+        run: nvim --headless +qa 2>&1 || true
+      - name: Health check
+        run: ./nvim/scripts/health.sh

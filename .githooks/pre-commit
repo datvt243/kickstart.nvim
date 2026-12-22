@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Chặn commit làm hỏng config: chạy scripts/health.sh khi commit có đụng config Lua / lockfile.
+# Bật một lần cho mỗi clone: git config core.hooksPath .githooks
+# shortcut: health.sh kiểm tra working tree chứ không phải đúng phần đã stage — đủ cho repo 1 người.
+
+# Commit chỉ docs / agent-hub thì bỏ qua (~10s mỗi lần chạy)
+git diff --cached --name-only | grep -qE '^(init\.lua|lua/|nvim-pack-lock\.json|scripts/)' || exit 0
+
+exec "$(git rev-parse --show-toplevel)/scripts/health.sh"
