@@ -24,3 +24,5 @@
 | `review-bugfix-keymaps` | SEALED | see evidence/implementer/2026-12-21/review-bugfix-keymaps-plan.md |
 | `perf-lazy-load` | SEALED | see evidence/implementer/2026-12-22/perf-lazy-load-plan.md |
 | `bigfile-guard-and-lockfile` | SEALED | see evidence/implementer/2026-12-22/bigfile-guard-and-lockfile-plan.md |
+
+| `ci-health-and-precommit` | SEALED | see evidence/implementer/2026-12-22/ci-health-and-precommit-plan.md |
