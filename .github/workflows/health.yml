@@ -23,7 +23,7 @@ jobs:
     env:
       XDG_CONFIG_HOME: ${{ github.workspace }}
       # Lỗi "thiếu tool ngoài" (rg/fd/tree-sitter CLI/claude/ImageMagick/terminal ảnh...) là do runner, không phải config
-      HEALTH_IGNORE: "Claude CLI not found|tree-sitter-cli not found|None of the tools found: '(kitty|magick|fd)'|`magick` is required|\\{lazygit\\} not installed|Tool not found: 'rg'|'rg' is required|'fd' `v[0-9.]+` is required|rg: not found|command failed: \\{ \"infocmp\""
+      HEALTH_IGNORE: "Claude CLI not found|tree-sitter-cli not found|None of the tools found: '(kitty|magick|fd)'|`magick` is required|\\{lazygit\\} not installed|Tool not found: 'rg'|'rg' is required|'fd' `v[0-9.]+` is required|'rg', 'fd' or 'find' is required|rg: not found|command failed: \\{ \"infocmp\""
     defaults:
       run:
         shell: bash
