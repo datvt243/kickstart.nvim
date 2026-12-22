@@ -1,0 +1,40 @@
+# Chạy scripts/health.sh trên Linux + Windows mỗi lần push đụng tới config,
+# để bắt lỗi trục Windows (máy dev là macOS) mà không cần máy Windows thật.
+name: Health check
+on:
+  push:
+    paths:
+      - 'init.lua'
+      - 'lua/**'
+      - 'nvim-pack-lock.json'
+      - 'scripts/health.sh'
+      - '.github/workflows/health.yml'
+  workflow_dispatch:
+
+jobs:
+  health:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    # Checkout vào <workspace>/nvim + XDG_CONFIG_HOME=<workspace> → nvim nhận repo làm config dir (cả Windows)
+    env:
+      XDG_CONFIG_HOME: ${{ github.workspace }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: nvim
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          # Khớp bản Neovim đang dùng trên máy dev (vim.pack cần 0.12+)
+          version: v0.12.2
+      # Lần chạy đầu vim.pack cài plugin theo lockfile; tách riêng để log cài đặt không lẫn vào bước [1/4]
+      - name: Install plugins
+        run: nvim --headless +qa
+      - name: Health check
+        run: ./nvim/scripts/health.sh
