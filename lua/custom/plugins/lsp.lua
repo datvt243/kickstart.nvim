@@ -42,7 +42,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     -- Hiển thị danh sách code action tại cursor (quick fix, import thiếu, extract...)
     map('gra', vim.lsp.buf.code_action, 'Code action', { 'n', 'x' })
     -- Xem tài liệu / kiểu của symbol dưới cursor trong popup
-    map('gk', vim.lsp.buf.hover, 'Hover documentation')
+    -- K = mặc định của Neovim 0.10+; gk để dành cho mini.move (dời dòng lên, cặp với gj)
+    map('K', vim.lsp.buf.hover, 'Hover documentation')
     -- Nhảy đến declaration (thường là prototype/header, khác với definition)
     map('grD', vim.lsp.buf.declaration, 'Goto declaration')
 
@@ -131,17 +132,8 @@ local servers = {
       },
     },
   },
-  eslint = {
-    on_attach = function(_, bufnr)
-      vim.api.nvim_create_autocmd('BufWritePre', {
-        group = vim.api.nvim_create_augroup('eslint-fix-on-save-' .. bufnr, {
-          clear = true,
-        }),
-        buffer = bufnr,
-        command = 'EslintFixAll',
-      })
-    end,
-  }, -- Linting JS/TS + auto-fix on save
+  -- Lint JS/TS; không override on_attach vì on_attach gốc tạo lệnh LspEslintFixAll (fix-on-save ở LspAttach bên dưới)
+  eslint = {},
   stylua = {}, -- Formatter Lua (dùng bởi conform.nvim)
   lua_ls = {
     on_init = function(client)
@@ -197,6 +189,20 @@ vim.list_extend(ensure_installed, {
 require('mason-tool-installer').setup {
   ensure_installed = ensure_installed,
 }
+
+-- ESLint auto-fix khi lưu (LspEslintFixAll do on_attach gốc của lspconfig tạo cho buffer)
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('eslint-fix-on-save', { clear = true }),
+  callback = function(event)
+    local client = vim.lsp.get_client_by_id(event.data.client_id)
+    if not client or client.name ~= 'eslint' then return end
+    vim.api.nvim_create_autocmd('BufWritePre', {
+      group = vim.api.nvim_create_augroup('eslint-fix-on-save-' .. event.buf, { clear = true }),
+      buffer = event.buf,
+      command = 'LspEslintFixAll',
+    })
+  end,
+})
 
 for name, server in pairs(servers) do
   vim.lsp.config(name, server)

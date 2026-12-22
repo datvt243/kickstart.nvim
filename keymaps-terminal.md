@@ -13,7 +13,7 @@
 |---|---|---|---|
 | `j` / `k` | n | BOTH | Di chuyển theo visual line (không bỏ qua wrap). Có count (`5j`) thì dùng j/k thật |
 | `}` / `{` | n | BOTH | Nhảy paragraph kế / trước, tự căn giữa màn hình |
-| `B` | n | BOTH | Ngắt dòng tại cursor, không vào insert mode |
+| `<leader>J` | n | BOTH | Ngắt dòng tại cursor, không vào insert mode (ngược với `J`; `B` giữ mặc định = lùi 1 WORD) |
 
 ---
 
@@ -116,7 +116,7 @@
 
 | Phím | Mode | Env | Mô tả |
 |---|---|---|---|
-| `<leader>piq` | n | BOTH | Paste vào trong quote gần nhất (`'` hoặc `"`) |
+| `<leader>piq` | n | BOTH | Paste vào trong quote gần nhất (`'` hoặc `"`). Cả nhóm `<leader>p[ia]*` dùng visual `P` → không ghi đè register, paste lặp lại được |
 | `<leader>paq` | n | BOTH | Paste xung quanh quote gần nhất |
 | `<leader>piB` | n | BOTH | Paste vào trong `{}` |
 | `<leader>paB` | n | BOTH | Paste xung quanh `{}` |
@@ -156,13 +156,13 @@
 | `gri` | n | TER | Goto implementation (Telescope) |
 | `grt` | n | TER | Goto type definition (Telescope) |
 | `grD` | n | TER | Goto declaration |
-| `gk` | n | TER | Hover documentation |
+| `K` | n | TER | Hover documentation (`gk` thuộc mini.move) |
 | `grn` | n | TER | Rename symbol |
 | `gra` | n, x | TER | Code action |
 | `gs` | n | TER | Document symbols |
 | `gS` | n | TER | Workspace symbols |
 | `<leader>th` | n | TER | Toggle Inlay Hints |
-| `<leader>qq` | n | TER | Mở danh sách diagnostic |
+| `<leader>xd` | n | BOTH | Mở danh sách diagnostic (location list; VSCode: Problems panel) |
 
 ---
 
@@ -263,7 +263,7 @@
 | Phím | Mode | Env | Mô tả |
 |---|---|---|---|
 | `<leader>tt` | n, t | TER | Toggle terminal bottom (toggleterm.nvim) |
-| `Esc Esc` | t | TER | Thoát terminal mode về Normal |
+| `<C-q>` | t | TER | Thoát terminal mode về Normal (không dùng Esc Esc để Esc tới thẳng app, vd Claude Code) |
 
 ---
 

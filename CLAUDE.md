@@ -71,7 +71,7 @@ lua/
     tools/                      — external tool integrations, always auto-loaded (no opt-in toggle)
       claudecode.lua            — Claude Code integration (terminal)
       project.lua               — project.nvim: auto-detect root + Telescope picker; tự đóng buffer
-                                    chưa sửa khi đổi project (DirChanged) (terminal)
+                                    chưa sửa khi đổi project qua <leader>sp; bỏ qua node_modules (terminal)
       terminal.lua              — toggleterm.nvim: small terminal at the bottom (terminal)
       codesnap.lua              — codesnap.nvim: capture code as an image (terminal)
       import-cost.lua           — vim-import-cost: shows KB per JS/TS import (terminal)

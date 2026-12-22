@@ -13,7 +13,7 @@
 |---|---|---|---|
 | `j` / `k` | n | BOTH | Di chuyển theo visual line (không bỏ qua wrap). Có count (`5j`) thì dùng j/k thật |
 | `}` / `{` | n | BOTH | Nhảy paragraph kế / trước, tự căn giữa màn hình |
-| `B` | n | BOTH | Ngắt dòng tại cursor, không vào insert mode |
+| `<leader>J` | n | BOTH | Ngắt dòng tại cursor, không vào insert mode (ngược với `J`; `B` giữ mặc định = lùi 1 WORD) |
 
 ---
 
@@ -80,7 +80,7 @@
 
 | Phím | Mode | Env | Mô tả |
 |---|---|---|---|
-| `<leader>piq` | n | BOTH | Paste vào trong quote gần nhất (`'` hoặc `"`) |
+| `<leader>piq` | n | BOTH | Paste vào trong quote gần nhất (`'` hoặc `"`). Cả nhóm `<leader>p[ia]*` dùng visual `P` → không ghi đè register, paste lặp lại được |
 | `<leader>paq` | n | BOTH | Paste xung quanh quote gần nhất |
 | `<leader>piB` | n | BOTH | Paste vào trong `{}` |
 | `<leader>paB` | n | BOTH | Paste xung quanh `{}` |
@@ -123,7 +123,7 @@
 | `gt` | n | VSC | Peek type definition |
 | `gs` | n | VSC | Document symbols |
 | `gS` | n | VSC | Workspace symbols |
-| `gk` | n | VSC | Hover docs |
+| `K` | n | VSC | Hover docs (`gk` thuộc mini.move) |
 | `gf` | n | VSC | Fuzzy search |
 | `grd` | n | VSC | Goto definition |
 | `grr` | n | VSC | Goto references |
@@ -136,7 +136,7 @@
 | `<leader>;` | v | VSC | Refactor |
 | `<leader>th` | n | VSC | Toggle Inlay Hints |
 | `<leader>te` | n | VSC | Toggle Error Lens |
-| `<leader>q` | n | VSC | Mở Problems panel |
+| `<leader>xd` | n | BOTH | Mở Problems panel (terminal: diagnostic location list) |
 
 ---
 

@@ -12,10 +12,18 @@ local config = {
   -- không đụng đến keymap Esc global (nohlsearch, xem init.lua)
   -- LƯU Ý: post_open_hook(buffer, window) — tham số 1 mới là buffer, tham số 2 là window
   -- handle (xem goto-preview/lib.lua: run_post_open_hook_function(buffer, preview_window))
-  post_open_hook = function(preview_buf, _)
+  post_open_hook = function(preview_buf, preview_win)
     vim.keymap.set('n', '<Esc>', require('goto-preview').close_all_win, {
       buffer = preview_buf,
       desc = 'Đóng preview window',
+    })
+    -- preview_buf là buffer của file thật → gỡ map khi preview đóng, không thì Esc ở file đó mãi gọi close_all_win
+    -- augroup theo window + clear: hook chạy lại mỗi lần cursor vào lại preview, không chồng autocmd
+    vim.api.nvim_create_autocmd('WinClosed', {
+      group = vim.api.nvim_create_augroup('goto-preview-esc-' .. preview_win, { clear = true }),
+      pattern = tostring(preview_win),
+      once = true,
+      callback = function() pcall(vim.keymap.del, 'n', '<Esc>', { buffer = preview_buf }) end,
     })
   end,
 }

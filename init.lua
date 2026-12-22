@@ -43,7 +43,7 @@ do
   }
 
   -- Mở danh sách lỗi/warning từ LSP vào location list để navigate
-  vim.keymap.set('n', '<leader>qq', vim.diagnostic.setloclist, {
+  vim.keymap.set('n', '<leader>xd', vim.diagnostic.setloclist, {
     desc = 'Mở danh sách diagnostic',
   })
 
@@ -70,8 +70,8 @@ do
     desc = 'Paragraph trước (center)',
   })
 
-  -- Ngắt dòng tại cursor, không vào insert mode
-  vim.keymap.set('n', 'B', 'i<CR><Esc>', {
+  -- Ngắt dòng tại cursor, không vào insert mode (ngược với J = nối dòng; B giữ mặc định = lùi 1 WORD)
+  vim.keymap.set('n', '<leader>J', 'i<CR><Esc>', {
     desc = 'Ngắt dòng tại cursor',
   })
 
@@ -190,36 +190,47 @@ do
   -- ### PASTE OVER TEXT OBJECTS
   -- Thay thế nội dung bên trong/xung quanh text object bằng clipboard
   -- Ví dụ: <leader>piq → paste vào trong cặp nháy gần nhất
+  -- Dùng visual `P` (không phải `p`): thay text mà KHÔNG ghi đè register → paste lặp lại được nhiều lần
   -- Paste vào trong cặp quote gần nhất (thay nội dung, giữ nguyên quote)
-  vim.keymap.set('n', '<leader>piq', 'viqp', {
+  vim.keymap.set('n', '<leader>piq', 'viqP', {
+    -- remap: `iq`/`aq` là text object của mini.ai, Vim gốc không có
+    remap = true,
     desc = 'Paste inside quote',
   })
+
   -- Paste đè toàn bộ cặp quote gần nhất (kể cả dấu nháy)
-  vim.keymap.set('n', '<leader>paq', 'vaqp', {
+  vim.keymap.set('n', '<leader>paq', 'vaqP', {
+    remap = true,
     desc = 'Paste around quote',
   })
+
   -- Paste vào trong cặp {} gần nhất (giữ nguyên dấu ngoặc)
-  vim.keymap.set('n', '<leader>piB', 'viB"_dP', {
+  vim.keymap.set('n', '<leader>piB', 'viBP', {
     desc = 'Paste inside {}',
   })
+
   -- Paste đè toàn bộ cặp {} gần nhất (kể cả dấu ngoặc)
-  vim.keymap.set('n', '<leader>paB', 'vaB"_dP', {
+  vim.keymap.set('n', '<leader>paB', 'vaBP', {
     desc = 'Paste around {}',
   })
+
   -- Paste vào trong cặp () gần nhất
-  vim.keymap.set('n', '<leader>pib', 'vib"_dP', {
+  vim.keymap.set('n', '<leader>pib', 'vibP', {
     desc = 'Paste inside ()',
   })
+
   -- Paste đè toàn bộ cặp () gần nhất
-  vim.keymap.set('n', '<leader>pab', 'vab"_dP', {
+  vim.keymap.set('n', '<leader>pab', 'vabP', {
     desc = 'Paste around ()',
   })
+
   -- Paste vào trong HTML/XML tag gần nhất (giữ nguyên tag)
-  vim.keymap.set('n', '<leader>pit', 'vit"_dP', {
+  vim.keymap.set('n', '<leader>pit', 'vitP', {
     desc = 'Paste inside tag',
   })
+
   -- Paste đè toàn bộ HTML/XML tag gần nhất (kể cả opening/closing tag)
-  vim.keymap.set('n', '<leader>pat', 'vat"_dP', {
+  vim.keymap.set('n', '<leader>pat', 'vatP', {
     desc = 'Paste around tag',
   })
 
@@ -259,8 +270,8 @@ do
     })
   end
 
-  -- Thoát terminal mode bằng Esc Esc (mặc định phải dùng C-\ C-n)
-  vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', {
+  -- Thoát terminal mode bằng C-q; không dùng Esc Esc vì nó làm Esc đơn trễ timeoutlen và chặn Esc Esc của app (Claude Code)
+  vim.keymap.set('t', '<C-q>', '<C-\\><C-n>', {
     desc = 'Thoát terminal mode',
   })
 

@@ -112,11 +112,17 @@ vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
 -- bằng autosave khi rời Neovim/mất focus (xem autocmd FocusLost/BufLeave bên dưới).
 vim.o.swapfile = false
 
--- Tự lưu file khi Neovim mất focus (đổi sang app khác) hoặc rời buffer đang sửa
-vim.api.nvim_create_autocmd({ 'FocusLost', 'BufLeave' }, {
-  group = vim.api.nvim_create_augroup('options-autosave', {
-    clear = true,
-  }),
-  pattern = '*',
+-- Tự lưu khi Neovim mất focus (đổi sang app khác): lưu mọi buffer đã sửa
+local autosave = vim.api.nvim_create_augroup('options-autosave', {
+  clear = true,
+})
+vim.api.nvim_create_autocmd('FocusLost', {
+  group = autosave,
   command = 'silent! wa',
+})
+
+-- Rời buffer: chỉ lưu chính buffer đó (không wa) để đổi cửa sổ không format + ghi mọi buffer dở dang
+vim.api.nvim_create_autocmd('BufLeave', {
+  group = autosave,
+  command = 'silent! update',
 })

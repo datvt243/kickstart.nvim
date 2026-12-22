@@ -11,24 +11,24 @@ local config = {
   patterns = { '.git', 'package.json', 'Makefile', '.project' },
   show_hidden = true,
   silent_chdir = true,
+  -- gd vào node_modules/foo (có package.json) không được coi là project mới → cwd giữ nguyên; dạng `\` cho path Windows
+  exclude_dirs = { '*/node_modules/*', [[*\\node_modules\\*]] },
 }
 
 require('project_nvim').setup(config)
 
--- project.nvim đổi cwd bằng lệnh `cd` (scope mặc định 'global') nên sẽ trigger DirChanged —
--- dùng event này để tự đóng buffer cũ khi chuyển project, dù chuyển bằng <leader>sp hay
--- tự động detect root khi mở file. Chỉ đóng buffer CHƯA sửa dở để tránh mất dữ liệu; buffer
--- đang có thay đổi chưa lưu sẽ được giữ lại. Không còn buffer nào thì mở lại Dashboard.
-vim.api.nvim_create_autocmd('DirChanged', {
-  group = vim.api.nvim_create_augroup('project-close-buffers', { clear = true }),
-  callback = function(event)
-    if event.match ~= 'global' then return end
-    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-      if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted and not vim.bo[buf].modified then vim.api.nvim_buf_delete(buf, {}) end
+-- Chỉ chạy khi đổi project qua <leader>sp, không gắn DirChanged: auto-detect root lúc mở file cũng bắn DirChanged → xoá luôn file vừa mở
+local function close_clean_buffers()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    -- buftype == '' bỏ qua terminal (job đang chạy → nvim_buf_delete báo lỗi, cắt ngang handler)
+    if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted and vim.bo[buf].buftype == '' and not vim.bo[buf].modified then
+      vim.api.nvim_buf_delete(buf, {})
     end
-    if #vim.fn.getbufinfo { buflisted = 1 } == 0 then vim.cmd 'Dashboard' end
-  end,
-})
+  end
+  -- Xoá buffer listed cuối cùng thì Neovim tự tạo 1 [No Name] rỗng → chỉ đếm buffer có tên hoặc đang sửa
+  local remaining = vim.tbl_filter(function(b) return b.name ~= '' or b.changed == 1 end, vim.fn.getbufinfo { buflisted = 1 })
+  if #remaining == 0 then vim.cmd 'Dashboard' end
+end
 
 -- ### PROJECT
 -- <leader>sp → mở Telescope picker danh sách project
@@ -52,7 +52,10 @@ vim.keymap.set('n', '<leader>sp', function()
         if entry then
           -- fnameescape để path có dấu cách / ký tự đặc biệt (hay gặp trên Windows) không làm hỏng lệnh :cd
           local path = vim.fn.fnameescape(entry.value)
+          local switching = vim.fs.normalize(vim.fn.getcwd()) ~= vim.fs.normalize(entry.value)
           vim.cmd.cd(path)
+          -- Chọn lại đúng project đang mở (vd chỉ để reveal Neo-tree) thì giữ nguyên buffer
+          if switching then close_clean_buffers() end
           -- Từ khi bind_to_cwd=false (xem kickstart/plugins/neo-tree.lua), lệnh "Neotree reveal" trơn
           -- không còn tự đổi root nữa: nó fallback về state.path (root CŨ) chứ không đọc cwd vừa :cd,
           -- nên cây vẫn đứng yên ở project cũ. Truyền thẳng dir= để ép root sang project mới.
